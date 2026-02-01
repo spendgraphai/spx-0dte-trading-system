@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-profit: #22c55e;
+    --color-loss: #ef4444;
+    --color-neutral: #64748b;
+  }
+
+  body {
+    @apply bg-dark-950 text-white;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-dark-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-dark-500;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-dark-900 rounded-xl border border-dark-700 p-4 shadow-lg;
+  }
+
+  .card-header {
+    @apply flex items-center justify-between pb-4 border-b border-dark-700 mb-4;
+  }
+
+  .card-title {
+    @apply text-lg font-semibold text-white;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-dark-900 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 hover:bg-primary-700 text-white focus:ring-primary-500;
+  }
+
+  .btn-success {
+    @apply btn bg-success-600 hover:bg-success-700 text-white focus:ring-success-500;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger-600 hover:bg-danger-700 text-white focus:ring-danger-500;
+  }
+
+  .btn-warning {
+    @apply btn bg-warning-600 hover:bg-warning-700 text-white focus:ring-warning-500;
+  }
+
+  .btn-secondary {
+    @apply btn bg-dark-700 hover:bg-dark-600 text-white focus:ring-dark-500;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-dark-800 text-dark-300 hover:text-white;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 bg-dark-800 border border-dark-600 rounded-lg text-white placeholder-dark-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-dark-300 mb-1;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-success {
+    @apply badge bg-success-500/20 text-success-400;
+  }
+
+  .badge-danger {
+    @apply badge bg-danger-500/20 text-danger-400;
+  }
+
+  .badge-warning {
+    @apply badge bg-warning-500/20 text-warning-400;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-500/20 text-primary-400;
+  }
+
+  .badge-neutral {
+    @apply badge bg-dark-600 text-dark-300;
+  }
+
+  .table {
+    @apply w-full text-sm text-left;
+  }
+
+  .table th {
+    @apply px-4 py-3 text-xs font-medium text-dark-400 uppercase tracking-wider bg-dark-800;
+  }
+
+  .table td {
+    @apply px-4 py-3 border-t border-dark-700;
+  }
+
+  .table tr:hover td {
+    @apply bg-dark-800/50;
+  }
+
+  /* Profit/Loss colors */
+  .profit {
+    @apply text-success-400;
+  }
+
+  .loss {
+    @apply text-danger-400;
+  }
+
+  .neutral {
+    @apply text-dark-400;
+  }
+
+  /* Price animations */
+  .price-up {
+    animation: priceUp 0.5s ease-out;
+  }
+
+  .price-down {
+    animation: priceDown 0.5s ease-out;
+  }
+
+  @keyframes priceUp {
+    0% { background-color: rgba(34, 197, 94, 0.3); }
+    100% { background-color: transparent; }
+  }
+
+  @keyframes priceDown {
+    0% { background-color: rgba(239, 68, 68, 0.3); }
+    100% { background-color: transparent; }
+  }
+
+  /* Pulse animation for live indicators */
+  .pulse-live {
+    animation: pulse-live 2s infinite;
+  }
+
+  @keyframes pulse-live {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* Loading skeleton */
+  .skeleton {
+    @apply animate-pulse bg-dark-700 rounded;
+  }
+
+  /* Tooltip */
+  .tooltip {
+    @apply absolute z-50 px-2 py-1 text-xs text-white bg-dark-800 rounded shadow-lg border border-dark-600;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r;
+  }
+
+  .glass {
+    @apply bg-dark-900/80 backdrop-blur-sm;
+  }
+
+  .highlight-row {
+    @apply bg-primary-500/10 border-l-2 border-primary-500;
+  }
+}
